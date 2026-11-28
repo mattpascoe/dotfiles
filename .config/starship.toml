@@ -6,6 +6,13 @@ format = """\n$all"""
 
 add_newline = false
 
+# Print if the display is on or off
+# [custom.shari-display]
+# command = '''osascript -l JavaScript -e 'ObjC.import("CoreGraphics"); "Display: " + ($.CGDisplayIsAsleep($.CGMainDisplayID()) ? "off" : "on")' '''
+# when    = "hostname | grep -iq shari"
+# format  = "[$output]($style) "
+# style   = "bold bright-blue"
+
 # Set some profiles for transient prompt
 [profiles]
 # This makes the replaced prompt have a simple $character element
