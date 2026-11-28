@@ -5,7 +5,6 @@ PROFILES=(
   starship
   fzf
   tmux
-  nerdfonts
   batcat
   lazygit
   neovim
