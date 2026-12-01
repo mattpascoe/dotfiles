@@ -64,7 +64,7 @@ return {
           .. last_mtime -- last modified time
           .. percentage -- percentage of the current line
           .. '%2l:%-2v' -- line:column
-          .. "%{codeium#GetStatusString() ==# ' ON' ? ' ' : ''}" -- AI (codeium) status
+          -- .. "%{codeium#GetStatusString() ==# ' ON' ? ' ' : ''}" -- AI (codeium) status
           .. "%{&paste ? ' ρ' : ''}" -- PASTE status
           .. "%{&spell ? ' Ꞩ' : ''}" -- SPELL status
       end

@@ -1,5 +1,7 @@
 return {
   {
+    -- Disabling now that windsurf/devin have discontinued. github copilot might be my next option? or minuet-ai
+    enabled = false,
     -- Was 'Exafunction/codeium.vim',
     'Exafunction/windsurf.vim',
     event = 'BufEnter',
