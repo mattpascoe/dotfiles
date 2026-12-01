@@ -35,6 +35,19 @@ case "$ID" in
     ;;
   macos*)
     install_pkgs $PKG_NAME 1password-cli
+    SETTINGS_FILE=~/Library/Group\ Containers/2BUA8C4S2C.com.1password/Library/Application\ Support/1Password/Data/settings/settings.json
+
+    if ! jq -e '(."developers.cliSharedLockState.enabled" | tostring) == "true"' "$SETTINGS_FILE" >/dev/null 2>&1; then
+      msg "Developer -> Integrate with 1Password CLI option not enabled. Please enable that option. Popping 1pass app."
+      # value missing or false
+      osascript <<EOF
+tell application "1Password" to activate
+tell application "System Events"
+  keystroke "," using {command down}
+end tell
+EOF
+    fi
+
     ;;
   *)
     echo "-!- Install not supported."
