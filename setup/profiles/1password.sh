@@ -34,8 +34,8 @@ case "$ID" in
     rm -rf "$tmpdir"
     ;;
   macos*)
-    # shellcheck disable=SC2086
-    $PLATFORM_INSTALLER_BIN install $INSTALLER_OPTS "$PKG_NAME" 2>&1|sed '/^To reinstall/,$d';;
+    install_pkgs $PKG_NAME 1password-cli
+    ;;
   *)
     echo "-!- Install not supported."
     ;;
