@@ -125,6 +125,11 @@ if [ -n "$BATCATBIN" ]; then
   #export MANPAGER="less -R --use-color -Dd+r -Du+b"
 fi
 
+# Load 1Password CLI completions if the command is available
+if command -v op >/dev/null 2>&1; then
+    eval "$(op completion "$SHELLTYPE")"
+fi
+
 # Re attach to SSH agent if needed. Primarily for su use cases or remote tmux reconnections
 __ssh_reagent () {
   local OLD="${SSH_AUTH_SOCK-}" AGENT LINE OWNER OHOME
