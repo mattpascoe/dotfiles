@@ -73,7 +73,7 @@ echo "General UI/UX settings.."
 #	"/System/Library/CoreServices/Menu Extras/AirPort.menu" \
 #	"/System/Library/CoreServices/Menu Extras/Battery.menu"
 
-# Reduce motion (does not seem to actually work?)
+# Reduce motion (does not seem to actually work?) needs full disk write access
 #defaults write com.apple.universalaccess reduceMotion -bool true
 
 # Hide spotlight menubar icon
