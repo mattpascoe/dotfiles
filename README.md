@@ -70,10 +70,10 @@ A profile is one shell script for one task. It might install with the system pac
 You can invoke a single profile with `./dot.sh -p myprofile`
 
 # Status
-By default if you just run `dot` it will execute with no arguments to print a full status output.
+By default if you just run `dot` it will execute with no arguments to print a full status output. This is basically the command I use most.
 
 ## status-short
-Provides a one line status for use in reporting.
+Provides a one line status for use primarily by `dot report`.
 The package count comes from the local package database and does not refresh indexes.
 
 ```
@@ -84,28 +84,43 @@ hostname=host.example.com platform=Mac role=desktop branch=master commit=179836d
 Fields are the FQDN, platform, cached role, branch, short commit, and upgradeable package count.
 A missing value is `-`. If the package manager cannot be queried, the count is `?`.
 
-## report
-Run this from a "primary" dotfile instance. It SSHes `status-short` to each host in
-`~/.dotfile_masterlist`, one host per line. Blank lines and `#` comments are ignored.
-If that file is missing it tells you to run it from a primary instance.
+## Report
+Run this from the machine whose SSH config defines the hosts you want to check.
+A host is included when its `Host` block has `SetEnv DOTFILE_REPORT=true`.
+The first name on that `Host` line is what gets used for the report, so put the alias you
+`ssh` to first. User, identity file, and the rest of the block stay normal SSH config.
 
-It does not pull. It fetches and compares other hosts to the commit already checked out here,
+`~/.ssh/config` is read, along with any `Include` files it names.
+
+```
+Host myhost
+  User mpascoe
+  IdentityFile ~/.ssh/somekey
+  SetEnv DOTFILE_REPORT=true
+```
+
+Do not put that `SetEnv` on a wildcard block such as `Host *`. That pattern is not a host you can connect to.
+
+The report will compare other hosts to the commit currently checked out on the host that runs `dot report`,
 but only when this repo is not behind `origin`. If upstream changes are available, comparison
-is skipped and it tells you to `pull`.
+is skipped and it tells you to `pull` first.
 
-Hosts are checked in parallel. Non-interactive SSH does not expand the `dot` alias, so the
-remote command is `bash "$HOME/dotfiles/dot.sh" status-short`.
+Hosts are checked in parallel, and each host is printed when its check finishes.
+A host that does not finish within 20 seconds is reported as timed out so it does not hold up the output.
+Non-interactive SSH does not expand the `dot` alias, so the remote command is `bash "$HOME/dotfiles/dot.sh" status-short`.
+Report SSH does not open port forwards from your SSH config.
 
 ```
 Checking 3 host(s) against commit 179836d
-✔ srv1.example.com  Linux  web-server    master@179836d  up to date
-● lap1.example.com  Mac    desktop       master@179836d  3 upgrades
-✖ nas.example.com   Linux  storage       dev@a41c09e     12 upgrades
+  Host              Platform  Role        Commit          Uptime  Status
+✔ srv1.example.com  Linux     web-server  master@179836d  4 days  pkgs up to date
+● mac1.example.com  Mac       desktop     master@179836d  12 days 3 pkg upgrades
+✖ nas.example.com   Linux     storage     dev@a41c09e     1 day   12 pkg upgrades
 ```
 
 `✔` means the commit matches and nothing is upgradeable.
-`●` means the commit matches, but packages are waiting.
-`✖` means the commit differs, or the host could not be reached.
+`●` means the commit matches, but packages are waiting. Package count underlined for emphasis.
+`✖` means the commit differs, or the host could not be reached. CommitID underlined for emphasis.
 
 ## MISC MAC info
 The following is a list of 'crap I do' to a new mac, maybe one day this is a set of 'default' plist settings.

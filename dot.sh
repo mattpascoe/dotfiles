@@ -21,7 +21,6 @@
 DOTREPO="$HOME/dotfiles"
 DOTREPO_URL=https://github.com/mattpascoe/dotfiles
 DOTFILE_ROLE_PATH="$HOME/.dotfile_role"
-DOTFILE_MASTERLIST="$HOME/.dotfile_masterlist"
 PROFILE_DIR="$DOTREPO/setup/profiles"
 
 # Get the current role from the cache file if it exists and we didnt set one in the ENV
@@ -469,8 +468,8 @@ Usage: $0 [command] [options]
 
 Commands:
   status             Show status (default if no command given)
-  status-short       One-line status: hostname platform role branch commit upgradeable uptime git
-  report             SSH status-short for ~/.dotfile_masterlist and compare commits
+  status-short       A short one-line status used by the report tool
+  report             A status report of all hosts in SSH config with 'SetEnv DOTFILE_REPORT=true'
   run                Run the setup process
   profile [name]     Directly execute a specific Profile or list all if no name given
   role [name]        Select a Role or list all if no name given. Overrides cache and ENV
