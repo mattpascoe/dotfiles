@@ -539,6 +539,7 @@ rex.bind("goto/r", "goto_remote")
 rex.bind("goto/w", "goto_wiki")
 rex.bind("goto/g", "lazygit")  -- same as old goto-group g
 
+require("resume-rules")
 require("plugins.select-last")
 -- require("plugins.session-rename")
 
