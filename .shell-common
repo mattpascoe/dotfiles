@@ -84,6 +84,11 @@ export DOTREPO=$HOME/dotfiles
 alias cdot='cd $DOTREPO'
 alias dot='$DOTREPO/dot.sh'
 
+# Load dot completions if the command is available
+if command -v dot >/dev/null 2>&1; then
+  eval "$(dot completion "$SHELLTYPE")"
+fi
+
 # Turn on vi mode and set our default editor
 set -o vi
 export EDITOR; EDITOR=$(command -v nvim >/dev/null 2>&1 && echo nvim || echo vim)

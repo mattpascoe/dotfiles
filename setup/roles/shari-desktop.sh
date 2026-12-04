@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# This role is a minimal desktop setup with my must haves only
+# Basic Mac setup for Shari
 
 PROFILES=(
   starship
